@@ -25,10 +25,14 @@ type ModalAction = 'create-notebook' | 'create-section' | 'create-page' |
         <button class="icon-button mobile-close" type="button" (click)="state.sidebarOpen.set(false)" aria-label="Cerrar navegación">×</button>
       </header>
 
+      @let targetBook = state.selectedNotebook() || firstNotebookWithSection;
+      @let targetSection = state.selectedSection() || (targetBook && sectionsMap[targetBook.notebookId]?.[0]);
       <div class="search-wrap">
+        <button class="new-note" type="button" [disabled]="!targetSection"
+                (click)="targetBook && targetSection && addPage($event, targetBook, targetSection)">+ Nueva nota</button>
         <label class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
-          <input [(ngModel)]="searchTerm" type="search" placeholder="Buscar en la biblioteca" aria-label="Buscar páginas y cuadernos">
+          <input [(ngModel)]="searchTerm" (focus)="state.sidebarOpen.set(true)" type="search" placeholder="Buscar en la biblioteca" aria-label="Buscar páginas y cuadernos">
           <kbd>⌘ K</kbd>
         </label>
       </div>
@@ -55,8 +59,8 @@ type ModalAction = 'create-notebook' | 'create-section' | 'create-page' |
             (dragstart)="onDragStart($event, notebook, 'notebook')"
             (dragover)="onDragOver($event)" (drop)="onDrop($event, notebook, 'notebook')">
             <div class="tree-row notebook-row" (click)="toggleNotebook(notebook.notebookId)">
-              <button class="chevron" type="button" [attr.aria-expanded]="expandedNotebooks[notebook.notebookId]">›</button>
-              <span class="book-dot" [style.background]="notebook.color || '#e55b3c'"></span>
+              <button class="chevron" type="button" [attr.aria-expanded]="expandedNotebooks[notebook.notebookId]" [attr.aria-label]="notebook.name">›</button>
+              <span class="book-dot" [style.background]="notebook.color || 'var(--accent)'"></span>
               <span class="row-label">{{ notebook.name }}</span>
               <span class="row-count">{{ sectionsMap[notebook.notebookId].length || 0 }}</span>
               <div class="row-actions" (click)="$event.stopPropagation()">
@@ -72,8 +76,8 @@ type ModalAction = 'create-notebook' | 'create-section' | 'create-page' |
                   (dragend)="onDragEnd()"
                   (dragover)="onDragOver($event, 'section:' + section.sectionId)" (drop)="onDrop($event, section, 'section')">
                   <div class="tree-row section-row" [class.drop-target]="draggedType === 'page' && dragTargetKey === 'section:' + section.sectionId" (click)="toggleSection(section.sectionId)">
-                    <button class="chevron" type="button" [attr.aria-expanded]="expandedSections[section.sectionId]">›</button>
-                    <span class="section-line" [style.background]="section.color || '#5d9c91'"></span>
+                    <button class="chevron" type="button" [attr.aria-expanded]="expandedSections[section.sectionId]" [attr.aria-label]="section.name">›</button>
+                    <span class="section-line" [style.background]="section.color || 'var(--accent)'"></span>
                     <span class="row-label">{{ section.name }}</span>
                     <div class="row-actions" (click)="$event.stopPropagation()">
                       <button type="button" (click)="addPage($event, notebook, section)" title="Nueva página">+</button>
@@ -116,7 +120,7 @@ type ModalAction = 'create-notebook' | 'create-section' | 'create-page' |
           </button>
         </div>
         <p class="backup-status" *ngIf="exportStatus()">{{ exportStatus() }}</p>
-        <input #backupInput class="backup-input" type="file" accept="application/json,.json" (change)="restoreBackupFile($event)">
+        <input #backupInput hidden type="file" accept="application/json,.json" (change)="restoreBackupFile($event)">
       </div>
 
       <footer class="sidebar-footer">
@@ -153,6 +157,10 @@ export class SidebarComponent implements OnInit {
   notebooks: Notebook[] = [];
   sectionsMap: Record<string, Section[]> = {};
   pagesMap: Record<string, Page[]> = {};
+
+  get firstNotebookWithSection() {
+    return this.notebooks.find(notebook => this.sectionsMap[notebook.notebookId]?.length);
+  }
   expandedNotebooks: Record<string, boolean> = {};
   expandedSections: Record<string, boolean> = {};
   searchTerm = '';

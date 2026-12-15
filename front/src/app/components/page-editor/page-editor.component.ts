@@ -137,14 +137,15 @@ const StyledBulletList = BulletList.extend({
             <button type="button" class="danger-tool" (click)="tableCommand('deleteTable')" title="Eliminar tabla">× Tabla</button>
           </div>
         </div>
-        <input #imageInput class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp,image/gif" (change)="addImageFile($event)">
+        <input #imageInput hidden type="file" accept="image/png,image/jpeg,image/webp,image/gif" (change)="addImageFile($event)">
       </div>
 
-      <main class="document-scroll" [style.--page-color]="page.color || state.selectedSection()?.color || '#e55b3c'">
+      <div class="document-scroll" [style.--page-color]="page.color || state.selectedSection()?.color || 'var(--accent)'">
         <article class="paper" [class.loading]="isLoading()">
-          <div class="paper-rule"></div>
+          <div class="paper-rule" aria-hidden="true"></div>
           <div class="title-area">
             <span class="page-kicker">Nota / {{ state.selectedSection()?.name }}</span>
+            <h1 class="visually-hidden">{{ page.title || 'Página sin título' }}</h1>
             <textarea
               [ngModel]="page.title"
               (ngModelChange)="onTitleChange($event)"
@@ -158,7 +159,7 @@ const StyledBulletList = BulletList.extend({
           <div *ngIf="isLoading()" class="loading-document"><span></span><span></span><span></span></div>
           <p *ngIf="loadError()" class="document-error">{{ loadError() }} <button type="button" (click)="loadPage(page.pageId)">Reintentar</button></p>
         </article>
-      </main>
+      </div>
 
       <footer class="statusbar">
         <span><kbd>Ctrl</kbd> + <kbd>K</kbd> enlace</span>
