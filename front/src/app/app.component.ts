@@ -12,11 +12,11 @@ import { StateService } from './services/state.service';
   imports: [CommonModule, FormsModule, SidebarComponent, PageEditorComponent],
   template: `
     @if (auth.ready()) {
-      <div class="local-account">
+      <header class="local-account">
         <span>Gestor de Notas · {{ auth.username() }}</span>
         <button type="button" [disabled]="auth.loading()" (click)="auth.logout()">Cerrar sesión</button>
         @if (auth.message()) { <p role="alert">{{ auth.message() }}</p> }
-      </div>
+      </header>
       <main class="app-shell">
         <button *ngIf="state.sidebarOpen()" class="sidebar-backdrop"
           aria-label="Cerrar navegación" (click)="state.sidebarOpen.set(false)"></button>

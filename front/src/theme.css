@@ -1,0 +1,64 @@
+/* Cuaderno: papel crema, tinta de libro y tela oliva. */
+:root {
+  --font-book: 'Newsreader Variable', Georgia, serif;
+  --font-code: ui-monospace, monospace;
+  --canvas: #eee7d6;
+  --panel: #fbf5e6;
+  --panel-strong: #fffcf2;
+  --ink: #2a281f;
+  --ink-soft: #494738;
+  --muted: #615c4c;
+  --line: #c9c1a9;
+  --rule: #ded8c4;
+  --accent: #4a5d23;
+  --accent-dark: #36451b;
+  --on-accent: #fbf5e6;
+  --on-ink: #fbf5e6;
+  --accent-soft: #e5e8d2;
+  --teal-soft: #efebd9;
+  --danger: #a2272e;
+  --success: #386644;
+  --saving: #866027;
+  --highlight-swatch: #a97720;
+  --spine: #384820;
+  --cloth: rgb(255 255 255 / 11%);
+  --ribbon: #714437;
+  --paper-margin: #c38e7b;
+  --code-ink: #fbf5e6;
+  --code-bg: #39372d;
+  --scrim: rgb(29 30 20 / 52%);
+  --shadow: 0 10px 30px rgb(47 43 22 / 12%);
+  --sidebar-width: 314px;
+  --radius-control: 6px;
+  --radius-paper: 3px 10px 10px 3px;
+  --border-width: 1px;
+}
+
+html.theme-dark {
+  color-scheme: dark;
+  --canvas: #211f18;
+  --panel: #2d2a20;
+  --panel-strong: #383428;
+  --ink: #f8eed8;
+  --ink-soft: #e5d6b8;
+  --muted: #c2b698;
+  --line: #645f4a;
+  --rule: #454132;
+  --accent: #c3d29a;
+  --accent-dark: #d8e3b6;
+  --on-accent: #252d16;
+  --on-ink: #252d16;
+  --accent-soft: #3f4930;
+  --teal-soft: #39392b;
+  --danger: #ffa7a0;
+  --success: #b4d7aa;
+  --saving: #ffce85;
+  --highlight-swatch: #f1c36f;
+  --spine: #394629;
+  --ribbon: #b98775;
+  --paper-margin: #8b5d4d;
+  --code-ink: #f2e4c5;
+  --code-bg: #201f17;
+  --scrim: rgb(13 13 10 / 64%);
+  --shadow: 0 10px 32px rgb(0 0 0 / 26%);
+}

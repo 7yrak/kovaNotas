@@ -1,7 +1,14 @@
 # Gestor de Notas: identidad visual
 
-Ocre, tinta sepia y papel. Color principal `#8a4d0f`; acompañamiento `#efbf77`.
+Identidad Cuaderno: papel crema `#FBF5E6`, tela oliva `#4A5D23`, tinta de libro
+y cinta de marcador. El tema oscuro conserva el contraste y la textura sin
+alterar los colores que el usuario eligió para cuadernos, secciones o páginas.
 
-Los tokens y estilos de marca se mantienen en `src/styles.css`. Navegación, botones, foco, formularios y marca deben conservar esta familia, incluyendo móvil y el tema oscuro cuando exista. Los colores de éxito, advertencia, error y las series de gráficos conservan significado semántico; no se sustituyen indiscriminadamente por el color de marca.
+Los tokens de interfaz se mantienen en [`src/theme.css`](src/theme.css). Newsreader
+se sirve localmente en WOFF2 latin y latin-ext, pesos 200–800, normal y cursiva,
+con `font-display: swap`. Versión:
+[`@fontsource-variable/newsreader@5.3.1`](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/5.3.1).
+La [licencia OFL 1.1](src/assets/licenses/newsreader-OFL.txt) se incluye
+con los recursos de la aplicación.
 
 El acceso habitual continúa usando la sesión común de Authelia. Esta identidad no introduce una cuenta, contraseña ni formulario adicional. El piloto TaskTracker comparte la familia de TaskTracker. Las tarjetas de productos de KOVA deben representar la identidad del producto enlazado.
