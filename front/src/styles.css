@@ -203,3 +203,8 @@ app-page-editor { display: block; flex: 1 1 auto; min-width: 0; height: 100%; }
   app-sidebar.sidebar-visible { background: var(--panel); }
   app-page-editor { grid-row: 2; }
 }
+
+@media (max-width: 899px) {
+  .local-account { padding-block: 2px; }
+  .local-account button { min-height: 44px; }
+}

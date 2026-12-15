@@ -44,11 +44,11 @@ type ModalAction = 'create-notebook' | 'create-section' | 'create-page' |
 
       <div class="tree" [class.tree-loading]="isLoading()" [attr.data-revision]="treeRevision()">
         <div *ngIf="isLoading()" class="status-card"><span class="spinner"></span> Ordenando tus notas…</div>
-        <div *ngIf="loadError() && !isLoading()" class="status-card error">
+        <div *ngIf="loadError() && !isLoading()" class="status-card error" role="alert">
           <span>{{ loadError() }}</span><button type="button" (click)="loadNotebooksTree()">Reintentar</button>
         </div>
         <div *ngIf="!isLoading() && !loadError() && !notebooks.length" class="empty-library">
-          <div class="empty-sketch">N</div>
+          <div class="empty-sketch" aria-hidden="true">N</div>
           <strong>Tu primera libreta</strong>
           <p>Crea un cuaderno y empieza a capturar ideas.</p>
           <button type="button" (click)="addNotebook()">Crear cuaderno</button>
@@ -119,7 +119,7 @@ type ModalAction = 'create-notebook' | 'create-section' | 'create-page' |
             <span><strong>{{ isRestoring() ? 'Restaurando…' : 'Cargar' }}</strong><small>Recuperar JSON</small></span>
           </button>
         </div>
-        <p class="backup-status" *ngIf="exportStatus()">{{ exportStatus() }}</p>
+        <p class="backup-status" role="status" *ngIf="exportStatus()">{{ exportStatus() }}</p>
         <input #backupInput hidden type="file" accept="application/json,.json" (change)="restoreBackupFile($event)">
       </div>
 
@@ -132,17 +132,17 @@ type ModalAction = 'create-notebook' | 'create-section' | 'create-page' |
     </aside>
 
     <div *ngIf="isModalOpen" class="modal-backdrop" (mousedown)="closeModal()">
-      <form class="modal" (submit)="saveModal(); $event.preventDefault()" (mousedown)="$event.stopPropagation()">
+      <form class="modal" role="dialog" aria-modal="true" aria-labelledby="library-title" (submit)="saveModal(); $event.preventDefault()" (mousedown)="$event.stopPropagation()">
         <span class="modal-kicker">Organizar biblioteca</span>
-        <h2>{{ modalTitle }}</h2>
+        <h2 id="library-title">{{ modalTitle }}</h2>
         <label>Nombre<input name="modalValue" [(ngModel)]="modalValue" [placeholder]="modalPlaceholder" maxlength="255" autofocus></label>
         <fieldset class="color-picker" *ngIf="canChooseColor">
           <legend>Color</legend>
           <div class="color-swatches">
-            <button *ngFor="let color of availableColors" type="button" [style.background]="color" [class.selected]="modalColor === color" (click)="modalColor = color" [attr.aria-label]="'Usar color ' + color"><span *ngIf="modalColor === color">✓</span></button>
+            <button *ngFor="let color of availableColors" type="button" [style.background]="color" [class.selected]="modalColor === color" [attr.aria-pressed]="modalColor === color" (click)="modalColor = color" [attr.aria-label]="'Usar color ' + color"><span *ngIf="modalColor === color">✓</span></button>
           </div>
         </fieldset>
-        <p class="modal-error" *ngIf="actionError">{{ actionError }}</p>
+        <p class="modal-error" role="alert" *ngIf="actionError">{{ actionError }}</p>
         <div class="modal-actions">
           <button type="button" class="ghost" (click)="closeModal()">Cancelar</button>
           <button type="button" class="danger" *ngIf="isEditAction" (click)="deleteFromModal()">Eliminar</button>

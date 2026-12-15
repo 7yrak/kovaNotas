@@ -1,5 +1,7 @@
 # Evidencia visual · Gestor de Notas Cuaderno
 
+[Comparativas y auditoría de las pantallas restantes](restantes/README.md)
+
 Capturas de Chromium a 1440 × 920 y 390 × 844 CSS px. «Antes» corresponde a
 `origin/main` (`f469b25`); «después», a la rama de identidad. Se usó la misma nota
 ficticia con respuestas de API y sesión simuladas en localhost. No se probó
