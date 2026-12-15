@@ -1,0 +1,19 @@
+# Notas · Biblioteca y estados de cuaderno
+
+Comparar la barra de búsqueda y «Nueva nota» con la biblioteca abierta y cerrada, el lomo de las fichas, los respaldos y el cambio de tema en el pie. El aviso de carga fallida queda antes del editor para que «Reintentar» sea visible. La aplicación no tiene ruta independiente de ajustes. Borrado y restauración conservan sus confirmaciones nativas, fuera del DOM y del alcance de CSS y axe.
+
+- Node 22 · `npm test`: 11/11. Build: 819,70 kB iniciales. Axe: 48 recorridos, 0 graves y críticos. Incluye inicio, biblioteca, seis formularios de alta/edición, búsqueda sin resultados, biblioteca vacía y errores de biblioteca y nota.
+- 390 × 844 y 1440 × 920. Se midieron los controles visibles a 390 px; se conservan los colores de los documentos y los textos de error de la API.
+
+Antes: `a4b1175`. Después: rama del PR. Chrome con sesión y API simuladas, sin datos reales ni despliegue.
+
+| Vista | Escritorio claro | Escritorio oscuro | 390 claro | 390 oscuro |
+|---|---|---|---|---|
+| Biblioteca | [Antes](antes-biblioteca-1440-light.png) · [Después](despues-biblioteca-1440-light.png) | [Antes](antes-biblioteca-1440-dark.png) · [Después](despues-biblioteca-1440-dark.png) | [Antes](antes-biblioteca-390-light.png) · [Después](despues-biblioteca-390-light.png) | [Antes](antes-biblioteca-390-dark.png) · [Después](despues-biblioteca-390-dark.png) |
+| Crear cuaderno | [Antes](antes-cuaderno-1440-light.png) · [Después](despues-cuaderno-1440-light.png) | [Antes](antes-cuaderno-1440-dark.png) · [Después](despues-cuaderno-1440-dark.png) | [Antes](antes-cuaderno-390-light.png) · [Después](despues-cuaderno-390-light.png) | [Antes](antes-cuaderno-390-dark.png) · [Después](despues-cuaderno-390-dark.png) |
+| Editar y eliminar | [Antes](antes-editar-libro-1440-light.png) · [Después](despues-editar-libro-1440-light.png) | [Antes](antes-editar-libro-1440-dark.png) · [Después](despues-editar-libro-1440-dark.png) | [Antes](antes-editar-libro-390-light.png) · [Después](despues-editar-libro-390-light.png) | [Antes](antes-editar-libro-390-dark.png) · [Después](despues-editar-libro-390-dark.png) |
+| Error de biblioteca | [Antes](antes-error-1440-light.png) · [Después](despues-error-1440-light.png) | [Antes](antes-error-1440-dark.png) · [Después](despues-error-1440-dark.png) | [Antes](antes-error-390-light.png) · [Después](despues-error-390-light.png) | [Antes](antes-error-390-dark.png) · [Después](despues-error-390-dark.png) |
+| Error al abrir la nota | [Antes](antes-error-nota-1440-light.png) · [Después](despues-error-nota-1440-light.png) | [Antes](antes-error-nota-1440-dark.png) · [Después](despues-error-nota-1440-dark.png) | [Antes](antes-error-nota-390-light.png) · [Después](despues-error-nota-390-light.png) | [Antes](antes-error-nota-390-dark.png) · [Después](despues-error-nota-390-dark.png) |
+| Inicio | [Antes](antes-inicio-1440-light.png) · [Después](despues-inicio-1440-light.png) | [Antes](antes-inicio-1440-dark.png) · [Después](despues-inicio-1440-dark.png) | [Antes](antes-inicio-390-light.png) · [Después](despues-inicio-390-light.png) | [Antes](antes-inicio-390-dark.png) · [Después](despues-inicio-390-dark.png) |
+| Nueva nota | [Antes](antes-nueva-1440-light.png) · [Después](despues-nueva-1440-light.png) | [Antes](antes-nueva-1440-dark.png) · [Después](despues-nueva-1440-dark.png) | [Antes](antes-nueva-390-light.png) · [Después](despues-nueva-390-light.png) | [Antes](antes-nueva-390-dark.png) · [Después](despues-nueva-390-dark.png) |
+| Biblioteca vacía | [Antes](antes-vacia-1440-light.png) · [Después](despues-vacia-1440-light.png) | [Antes](antes-vacia-1440-dark.png) · [Después](despues-vacia-1440-dark.png) | [Antes](antes-vacia-390-light.png) · [Después](despues-vacia-390-light.png) | [Antes](antes-vacia-390-dark.png) · [Después](despues-vacia-390-dark.png) |

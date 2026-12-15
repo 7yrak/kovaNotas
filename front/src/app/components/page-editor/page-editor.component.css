@@ -118,3 +118,31 @@
   .editor-host { --line-step: 29px; }
   :host ::ng-deep .note-editor { font-size: 17px; }
 }
+
+.welcome::before {
+  width: min(85%, 560px);
+  height: min(80%, 470px);
+  border-radius: var(--radius-paper);
+  border-inline-start: 8px solid var(--spine);
+  background: var(--panel);
+  opacity: 1;
+}
+.sheet.front { border-inline-start: 6px solid var(--spine); }
+.sheet.front::before {
+  content: ''; position: absolute; top: 0; right: 12px; width: 12px; height: 26px;
+  background: var(--ribbon); clip-path: polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+}
+.welcome-kicker { font-size: 13px; }
+.welcome p { font-size: 17px; max-width: min(36ch, 80%); }
+.document-error { overflow-wrap: anywhere; margin-bottom: 20px; border-radius: var(--radius-paper); border-inline-start: 4px solid; background: var(--panel-strong); }
+.document-error button, .menu-button { min-width: 44px; min-height: 44px; }
+@media (max-width: 899px) {
+  .tool-group, .tool-group button, .format-select select, .color-tool { min-height: 44px; }
+  .tool-group button, .color-tool { min-width: 44px; }
+  .welcome::before { width: 94%; height: 90%; }
+  .welcome h1 { font-size: clamp(30px, 9vw, 42px); }
+}
+@media (max-height: 560px) {
+  .welcome-art, .welcome::before { display: none; }
+  .welcome { overflow-y: auto; justify-content: safe center; }
+}

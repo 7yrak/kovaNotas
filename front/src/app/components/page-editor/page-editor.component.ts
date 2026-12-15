@@ -155,9 +155,9 @@ const StyledBulletList = BulletList.extend({
             ></textarea>
             <div class="page-meta"><span>{{ words }} palabras</span><span>{{ characters }} caracteres</span><span>Versión {{ page.version || 1 }}</span></div>
           </div>
+          <p *ngIf="loadError()" class="document-error" role="alert">{{ loadError() }} <button type="button" (click)="loadPage(page.pageId)">Reintentar</button></p>
           <div #editorHost class="editor-host"></div>
           <div *ngIf="isLoading()" class="loading-document"><span></span><span></span><span></span></div>
-          <p *ngIf="loadError()" class="document-error">{{ loadError() }} <button type="button" (click)="loadPage(page.pageId)">Reintentar</button></p>
         </article>
       </div>
 
@@ -170,7 +170,7 @@ const StyledBulletList = BulletList.extend({
     <ng-template #welcome>
       <div class="welcome">
         <button class="menu-button welcome-menu" type="button" (click)="state.toggleSidebar()" aria-label="Abrir biblioteca"><span></span><span></span><span></span></button>
-        <div class="welcome-art"><div class="sheet back"></div><div class="sheet front"><i></i><i></i><i></i><b>+</b></div></div>
+        <div class="welcome-art" aria-hidden="true"><div class="sheet back"></div><div class="sheet front"><i></i><i></i><i></i><b>+</b></div></div>
         <span class="welcome-kicker">Espacio en blanco</span>
         <h1>Una idea merece<br><em>un buen margen.</em></h1>
         <p>Selecciona una página de tu biblioteca o crea una nueva para empezar a escribir.</p>
@@ -264,7 +264,7 @@ export class PageEditorComponent implements OnDestroy {
         TableKit.configure({ table: { resizable: true } })
       ],
       editorProps: {
-        attributes: { class: 'note-editor', spellcheck: 'true', 'aria-label': 'Contenido de la nota' },
+        attributes: { class: 'note-editor', role: 'textbox', 'aria-multiline': 'true', spellcheck: 'true', 'aria-label': 'Contenido de la nota' },
         handleKeyDown: (_view, event) => {
           if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
             event.preventDefault();

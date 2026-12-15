@@ -41,7 +41,7 @@
 .branch { margin-left: 17px; padding-left: 7px; border-left: var(--border-width) solid var(--line); }
 .pages { margin-left: 28px; padding: 1px 0 5px; }
 .page-row { width: 100%; min-height: 34px; padding: 5px 7px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 8px; color: var(--ink-soft); background: transparent; text-align: left; cursor: pointer; }
-.page-row > span:nth-child(2) { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.page-row > span:nth-child(2) { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
 .page-row:hover { color: var(--ink); background: var(--teal-soft); }
 .page-row.active { color: var(--accent-dark); background: var(--accent-soft); font-weight: 700; }
 .tree-row.drop-target, .page-row.drop-target { position: relative; background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
@@ -49,7 +49,7 @@
 .page-glyph { font-size: 17px; transform: rotate(90deg); }
 .page-row i { display: none; padding: 2px; font-style: normal; }
 .page-row:hover i { display: block; }
-.status-card, .empty-library { margin: 16px 7px; padding: 18px; display: flex; align-items: center; gap: 10px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 12px; }
+.status-card, .empty-library { margin: 16px 7px; padding: 18px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
 .status-card.error { align-items: flex-start; flex-direction: column; color: var(--danger); }
 .status-card button, .empty-library button { border: 0; color: var(--accent-dark); background: none; font-weight: 700; cursor: pointer; }
 .spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
@@ -72,7 +72,7 @@
 .profile div { display: flex; flex-direction: column; }
 .profile strong { font-size: 12px; }.profile small { margin-top: 3px; color: var(--success); font-size: 10px; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: var(--scrim); backdrop-filter: blur(6px); }
-.modal { width: min(440px,100%); padding: 28px; border: var(--border-width) solid var(--line); border-radius: 20px 6px 20px 6px; color: var(--ink); background: var(--panel); box-shadow: var(--shadow); animation: reveal .18s ease-out; }
+.modal { width: min(440px,100%); padding: 28px; border: var(--border-width) solid var(--line); border-radius: var(--radius-paper); color: var(--ink); background: var(--panel); box-shadow: var(--shadow); animation: reveal .18s ease-out; }
 .modal-kicker { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
 .modal h2 { margin: 7px 0 22px; font: 700 27px/1.1 var(--font-book); }
 .modal label { display: flex; flex-direction: column; gap: 7px; color: var(--ink-soft); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
@@ -153,3 +153,52 @@
     gap: 8px;
   }
 }
+
+/* Fichas de biblioteca: el canto distingue el papel del panel de navegación. */
+.library-heading, .search-wrap { flex: none; }
+.search-box { height: 46px; }
+.search-box input { height: 44px; }
+.notebook-row { border-inline-start: 3px solid var(--spine); background: var(--teal-soft); }
+.notebook + .notebook { margin-top: 8px; }
+.notebook-row .row-label { font-size: 17px; font-weight: 650; }
+.backup-panel, .sidebar-footer { background: var(--teal-soft); }
+.backup-button { border-radius: var(--radius-control); }
+.backup-status { font-size: 14px; overflow-wrap: anywhere; }
+.empty-library, .status-card, .modal {
+  border: var(--border-width) solid var(--line);
+  border-inline-start: 6px solid var(--spine);
+  border-radius: var(--radius-paper);
+  background: var(--panel-strong);
+  font: 16px/1.45 var(--font-book);
+  overflow-wrap: anywhere;
+}
+.empty-library strong { color: var(--ink); font-size: 21px; }
+.empty-sketch { background: var(--accent); color: var(--on-accent); border-left: 5px solid var(--spine); }
+.status-card.error, .modal-error { border-inline-start-color: var(--danger); }
+.modal-error { padding-inline-start: 12px; border-inline-start: 3px solid; font-size: 16px; }
+.status-card button, .empty-library button { padding-inline: 14px; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-control); }
+.modal { max-height: calc(100dvh - 40px); overflow-y: auto; min-width: 0; }
+.modal-kicker, .modal label, .color-picker legend { font-size: 13px; }
+.modal input { background: var(--panel); font-size: 17px; border-radius: var(--radius-control); }
+.modal-actions button { font-size: 16px; border-radius: var(--radius-control); }
+.modal-actions .primary:disabled { opacity: 1; background: var(--teal-soft); color: var(--muted); }
+.modal-actions .danger { border: var(--border-width) solid currentColor; }
+.color-picker { min-width: 0; }
+.color-swatches span { color: var(--ink); background: var(--panel); border-radius: 50%; width: 20px; text-shadow: none; }
+.sidebar :focus-visible:not(input[type=search]), .modal :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 899px) {
+  .sidebar button, .page-row i, .modal button { min-width: 44px; min-height: 44px; }
+  .sidebar .row-actions button, .sidebar .chevron { flex: 0 0 44px; }
+  .tree-row { padding: 0 2px; gap: 4px; }
+  .page-row { padding-block: 0; }
+  .page-row i { display: grid; place-items: center; }
+  .modal-actions { gap: 6px; }
+  .modal-actions button { padding-inline: 10px; }
+}
+
+.search-box:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.modal input::placeholder { color: var(--muted); opacity: 1; }
+.backup-button strong, .new-button { font-size: 14px; }
+.backup-button small, .profile small, .row-count { font-size: 12px; }
+.new-button { box-shadow: none; border-radius: var(--radius-control); }
+.modal-actions:has(.danger) { padding-top: 16px; border-top: var(--border-width) solid var(--line); }
